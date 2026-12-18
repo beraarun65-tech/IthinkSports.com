@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020617">
+  <meta name="description" content="Explore the Ithink Sports cricket squad, player statistics, leadership, and home ground in Kolkata.">
+  <title>Ithink Sports — Official Squad &amp; Stats Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: "class", theme: { extend: { fontFamily: { sans: ["Inter", "sans-serif"] } } } };</script>
+  <style>
+    .perspective-stage { perspective: 1200px; }
+    .card-3d { transform-style: preserve-3d; transition: transform .35s cubic-bezier(.23,1,.32,1), box-shadow .35s ease; }
+    .card-3d:hover { transform: rotateX(5deg) rotateY(-5deg) translateY(-5px) scale(1.015); box-shadow: 0 25px 50px -12px rgba(185,28,28,.38); }
+    .pop-3d { transform: translateZ(20px); }
+    @keyframes floatSlow { 0%,100% { transform: translateY(0) rotateX(0); } 50% { transform: translateY(-9px) rotateX(3deg); } }
+    .animate-float-3d { animation: floatSlow 4.5s ease-in-out infinite; }
+    .ambient { background: radial-gradient(ellipse at 10% 5%,rgba(185,28,28,.2),transparent 30%),radial-gradient(ellipse at 100% 45%,rgba(136,19,55,.16),transparent 32%),radial-gradient(ellipse at 40% 100%,rgba(120,53,15,.1),transparent 35%); }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300">
+  <div class="ambient pointer-events-none fixed inset-0 -z-10"></div>
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <button onclick="showSection('welcome')" class="group flex items-center gap-3 text-left" aria-label="Ithink Sports home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-red-700 to-rose-900 text-sm font-extrabold text-white shadow-md transition group-hover:scale-105">ITS</span>
+        <span class="leading-tight"><span class="block text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Ithink Sports</span><span class="block text-[11px] font-semibold text-red-600 dark:text-red-400">Official Squad &amp; Stats Hub</span></span>
+      </button>
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        <button onclick="showSection('welcome')" class="nav-link">🏠 Home</button>
+        <button onclick="showSection('squad')" class="nav-link">🏏 Squad</button>
+        <button onclick="showSection('location')" class="nav-link">📍 Location</button>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" aria-label="Toggle theme" class="rounded-xl bg-slate-100 p-2.5 text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"><span id="themeIcon">☀️</span></button>
+        <div class="relative">
+          <button id="menuBtn" aria-label="Open menu" aria-expanded="false" class="rounded-xl bg-slate-100 p-2.5 text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div id="dropdownMenu" class="absolute right-0 z-50 mt-2 hidden w-56 rounded-2xl border border-slate-200 bg-white/95 py-2 shadow-2xl backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+            <button onclick="showSection('welcome')" class="menu-link">🏠 <span>Home</span></button>
+            <button onclick="showSection('squad')" class="menu-link">🏏 <span>Squad &amp; Stats</span></button>
+            <button onclick="showSection('location')" class="menu-link">📍 <span>Home Ground / Location</span></button>
+            <div class="my-1 border-t border-slate-200 dark:border-slate-800"></div>
+            <a class="menu-link" href="https://www.google.com/maps/search/?api=1&amp;query=Vivekananda+Yuba+Bharati+Krirangan+Salt+Lake+Sector+III+Kolkata" target="_blank" rel="noopener noreferrer">🗺️ <span>Get Directions</span></a>
+            <a class="menu-link" href="mailto:ithinksports@example.com">✉️ <span>Contact Squad</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <style>
+    .nav-link { border-radius: .75rem; padding: .5rem .75rem; font-size: .875rem; font-weight: 600; color: #475569; transition: background .2s; }
+    .nav-link:hover { background: #f1f5f9; }
+    .dark .nav-link { color: #e2e8f0; }
+    .dark .nav-link:hover { background: #1e293b; }
+    .menu-link { display:flex; width:100%; align-items:center; gap:.75rem; padding:.625rem 1rem; text-align:left; font-size:.875rem; font-weight:600; color:#334155; transition:background .2s,color .2s; }
+    .menu-link:hover { background:#fff1f2; color:#b91c1c; }
+    .dark .menu-link { color:#e2e8f0; }
+    .dark .menu-link:hover { background:#1e293b; color:#f87171; }
+  </style>
+  <main class="mx-auto w-full max-w-7xl flex-grow px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <section id="welcomeSection" class="perspective-stage flex min-h-[72vh] flex-col items-center justify-center py-8 text-center">
+      <div class="animate-float-3d mb-6">
+        <div class="card-3d relative mx-auto flex h-28 w-28 items-center justify-center rounded-3xl border border-red-400/40 bg-gradient-to-br from-red-700 via-rose-800 to-slate-900 shadow-2xl sm:h-32 sm:w-32">
+          <span class="pop-3d text-4xl font-black tracking-tighter text-white drop-shadow-lg sm:text-5xl">ITS</span>
+        </div>
+      </div>
+      <span class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-red-200/70 bg-red-100 px-4 py-1.5 text-xs font-bold text-red-700 dark:border-red-800/60 dark:bg-red-900/40 dark:text-red-300">✨ Official Cricket Hub • Kolkata</span>
+      <h1 class="mb-4 text-4xl font-black tracking-tight sm:text-6xl">Welcome to <span class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 bg-clip-text text-transparent dark:from-red-400 dark:via-rose-400 dark:to-amber-300">Ithink Sports</span></h1>
+      <p class="mb-10 max-w-2xl text-sm text-slate-600 dark:text-slate-400 sm:text-lg">Explore our 22-member squad, career match statistics, leadership profiles, and our home ground near Yuba Bharati Krirangan.</p>
+      <div class="grid w-full max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
+        <button onclick="showSection('squad')" class="card-3d group rounded-3xl border border-slate-200/80 bg-white/85 p-6 text-left shadow-xl backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/70"><div class="pop-3d"><span class="mb-3 block text-3xl">🏏</span><h2 class="text-xl font-extrabold group-hover:text-red-600 dark:group-hover:text-red-400">Explore Squad</h2><p class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">View all 22 players, filters &amp; full career stats.</p><span class="mt-4 inline-block text-xs font-bold text-red-600 dark:text-red-400">Open Squad →</span></div></button>
+        <button onclick="showSection('location')" class="card-3d group rounded-3xl border border-slate-200/80 bg-white/85 p-6 text-left shadow-xl backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/70"><div class="pop-3d"><span class="mb-3 block text-3xl">📍</span><h2 class="text-xl font-extrabold group-hover:text-red-600 dark:group-hover:text-red-400">Home Ground</h2><p class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">Salt Lake Sector III map &amp; directions.</p><span class="mt-4 inline-block text-xs font-bold text-red-600 dark:text-red-400">View Map →</span></div></button>
+        <a href="mailto:ithinksports@example.com" class="card-3d group rounded-3xl border border-slate-200/80 bg-white/85 p-6 text-left shadow-xl backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/70"><div class="pop-3d"><span class="mb-3 block text-3xl">✉️</span><h2 class="text-xl font-extrabold group-hover:text-red-600 dark:group-hover:text-red-400">Contact Squad</h2><p class="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">Reach out for friendly matches &amp; tournaments.</p><span class="mt-4 inline-block text-xs font-bold text-red-600 dark:text-red-400">Send Email →</span></div></a>
+      </div>
+    </section>
+    <section id="squadSection" class="hidden">
+      <button onclick="showSection('welcome')" class="mb-6 rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm font-bold transition hover:border-red-500 dark:border-slate-800 dark:bg-slate-900/70">← Back to Welcome</button>
+      <div class="mx-auto mb-10 max-w-3xl text-center">
+        <h2 class="mb-3 text-3xl font-black tracking-tight sm:text-4xl">Squad &amp; <span class="text-red-600 dark:text-red-400">Player Stats</span></h2>
+        <p class="mb-6 text-sm text-slate-600 dark:text-slate-400 sm:text-base">Click on any player card to explore their full career statistics and bio.</p>
+        <label class="relative mx-auto block max-w-md"><span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400" aria-hidden="true">🔍</span><input id="searchInput" type="search" placeholder="Search player name, role, C or VC..." class="w-full rounded-2xl border border-slate-200 bg-white/85 py-3 pl-11 pr-4 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 dark:border-slate-800 dark:bg-slate-900/80"></label>
+      </div>
+      <div id="filterBar" class="mb-10 flex flex-wrap justify-center gap-2 sm:gap-3">
+        <button data-category="all" class="filter-btn filter-active">All Players</button><button data-category="Batter" class="filter-btn">Batter</button><button data-category="All-Rounder" class="filter-btn">All-Rounder</button><button data-category="Bowler" class="filter-btn">Bowler</button><button data-category="Wicket-Keeper" class="filter-btn">Wicket-Keeper</button>
+      </div>
+      <div id="playersGrid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <div id="noResults" class="hidden py-16 text-center"><p class="mb-3 text-4xl">🔍</p><h3 class="font-bold">No players found</h3><p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try searching with a different name or category.</p></div>
+    </section>
+    <section id="location" class="mt-4 hidden">
+      <button onclick="showSection('welcome')" class="mb-6 rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm font-bold transition hover:border-red-500 dark:border-slate-800 dark:bg-slate-900/70">← Back to Welcome</button>
+      <div class="overflow-hidden rounded-3xl border border-slate-200/80 bg-white/85 shadow-xl backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/75">
+        <div class="grid grid-cols-1 lg:grid-cols-5">
+          <div class="flex flex-col justify-center p-6 sm:p-8 lg:col-span-2">
+            <span class="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700 dark:bg-red-900/40 dark:text-red-300">📍 Home Ground</span>
+            <h2 class="mb-3 text-2xl font-black sm:text-3xl">Salt Lake Sector III</h2>
+            <p class="mb-6 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">Our official practice &amp; home match ground is located beside <strong>Vivekananda Yuba Bharati Krirangan (Salt Lake Stadium)</strong>, Sector III, Bidhannagar, Kolkata, West Bengal.</p>
+            <div class="mb-6 space-y-2 text-sm text-slate-700 dark:text-slate-300"><p>🕒 <strong>Practice Hours:</strong> Tue, Thu, Sun (6:30 AM – 10:00 AM)</p><p>🏟️ <strong>Landmark:</strong> Near Yuba Bharati Krirangan Gate</p></div>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Vivekananda+Yuba+Bharati+Krirangan+Salt+Lake+Sector+III+Kolkata" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-red-700 to-rose-700 px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:from-red-600 hover:to-rose-600">🗺️ Open in Google Maps</a>
+          </div>
+          <div class="min-h-[280px] bg-slate-200 dark:bg-slate-800 lg:col-span-3 sm:min-h-[380px]"><iframe title="Ithink Sports Home Ground Location" src="https://maps.google.com/maps?q=Vivekananda%20Yuba%20Bharati%20Krirangan%20Salt%20Lake%20Sector%203%20Kolkata&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" class="h-full min-h-[280px] w-full border-0 sm:min-h-[380px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <button id="closeModal" aria-label="Close modal" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-lg font-bold text-white transition hover:bg-black/75">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:text-sm">© 2026 <strong class="text-slate-700 dark:text-slate-200">Ithink Sports</strong> • Salt Lake Sector III, Kolkata. All rights reserved.</footer>
+  <style>
+    .filter-btn { border-radius:9999px; border:1px solid #e2e8f0; background:rgba(255,255,255,.8); padding:.5rem 1rem; font-size:.8rem; font-weight:700; color:#334155; transition:all .2s; }
+    .filter-btn:hover { border-color:#ef4444; }
+    .dark .filter-btn { border-color:#1e293b; background:rgba(15,23,42,.7); color:#cbd5e1; }
+    .filter-btn.filter-active { border-color:#b91c1c; background:#b91c1c; color:white; box-shadow:0 4px 8px rgba(127,29,29,.2); }
+  </style>
+  <script>
+    const players = [
+      {id:1,name:"Aritt Dutta",category:"Batter",vc:true,bat:"Right-hand Bat",bowl:"Right-arm Medium",matches:103,runs:9541,high:"315 (vs Darjeeling)",avg:92.63,sr:138.5,wickets:8,best:"2/19",bio:"Vice-Captain and star top-order batter for Ithink Sports with 9,541 runs in 103 matches. Famous for his monumental highest score of 315 against Darjeeling."},
+      {id:2,name:"Anik Goswami",category:"Batter",captain:true,bat:"Right-hand Bat",bowl:"Right-arm Off Break",matches:203,runs:15348,high:"212*",avg:75.61,sr:142.4,wickets:14,best:"2/24",bio:"Team Captain leading from the front with tactical brilliance and 15,348 runs in 203 matches."},
+      {id:3,name:"Ariyan Chaterjee",category:"Wicket-Keeper",bat:"Right-hand Bat",bowl:"N/A",matches:102,runs:1185,high:"94*",avg:32.1,sr:129.4,wickets:0,best:"-",bio:"Agile wicket-keeper with sharp reflexes behind the stumps and dependable finishing ability."},
+      {id:4,name:"Arkdev Roy",category:"Batter",bat:"Left-hand Bat",bowl:"Right-arm Leg Break",matches:50,runs:7200,high:"189",avg:144,sr:151.2,wickets:6,best:"1/18",bio:"Explosive left-hand batter with a phenomenal average and 7,200 career runs in just 50 matches."},
+      {id:5,name:"Ankit Das",category:"All-Rounder",bat:"Right-hand Bat",bowl:"Right-arm Medium",matches:80,runs:1240,high:"88*",avg:34.8,sr:136,wickets:62,best:"4/26",bio:"Dependable all-rounder capable of anchoring innings and breaking key partnerships."},
+      {id:6,name:"Emon Gharami",category:"Bowler",bat:"Right-hand Bat",bowl:"Right-arm Fast",matches:150,runs:320,high:"28",avg:12.8,sr:98.4,wickets:194,best:"6/21",bio:"Strike pace bowler leading the attack with express speed and lethal yorkers."},
+      {id:7,name:"Rounak Roy",category:"All-Rounder",bat:"Right-hand Bat",bowl:"Right-arm Off Break",matches:450,runs:1280,high:"76",avg:28.4,sr:124.2,wickets:312,best:"5/18",bio:"Most experienced veteran in the squad with 450 appearances and unmatched composure."},
+      {id:8,name:"Sahir Molla",category:"Bowler",bat:"Left-hand Bat",bowl:"Left-arm Fast",matches:30,runs:145,high:"19",avg:11.2,sr:88.5,wickets:48,best:"5/31",bio:"Promising left-arm pacer known for swinging the new ball sharply."},
+      {id:9,name:"Tilak Adhikari",category:"Batter",bat:"Right-hand Bat",bowl:"N/A",matches:20,runs:960,high:"105",avg:48,sr:132.1,wickets:0,best:"-",bio:"Stylish young top-order batter with a classical technique."},
+      {id:10,name:"P Singhaniya",category:"All-Rounder",bat:"Right-hand Bat",bowl:"Right-arm Medium",matches:34,runs:1080,high:"72*",avg:36,sr:127.8,wickets:28,best:"3/22",bio:"Utility all-rounder delivering consistent performances across departments."},
+      {id:11,name:"Rittick Banerjee",category:"Bowler",bat:"Right-hand Bat",bowl:"Right-arm Leg Break",matches:38,runs:190,high:"24",avg:10.5,sr:92.3,wickets:56,best:"4/19",bio:"Crafty leg-spinner who thrives in the middle overs with clever variations."},
+      {id:12,name:"Jeet Basu",category:"Batter",bat:"Left-hand Bat",bowl:"N/A",matches:42,runs:1140,high:"87",avg:31.6,sr:135.4,wickets:0,best:"-",bio:"Fearless middle-order hitter capable of turning matches quickly."},
+      {id:13,name:"Ayush Verma",category:"Batter",bat:"Right-hand Bat",bowl:"Right-arm Off Break",matches:36,runs:1020,high:"82",avg:30.9,sr:122.6,wickets:4,best:"1/15",bio:"Composed batter who builds strong partnerships under pressure."},
+      {id:14,name:"Kabir Malhotra",category:"Bowler",bat:"Right-hand Bat",bowl:"Right-arm Fast",matches:44,runs:210,high:"21",avg:9.8,sr:95.1,wickets:67,best:"5/28",bio:"Aggressive fast bowler renowned for fiery spells in powerplays."},
+      {id:15,name:"Vivaan Singh",category:"Batter",bat:"Right-hand Bat",bowl:"N/A",matches:29,runs:930,high:"79*",avg:34.4,sr:141,wickets:0,best:"-",bio:"Dynamic young stroke-maker with exceptional timing on the off side."},
+      {id:16,name:"Armaan Khan",category:"All-Rounder",bat:"Left-hand Bat",bowl:"Left-arm Orthodox",matches:52,runs:1190,high:"84",avg:29.7,sr:128.9,wickets:49,best:"4/23",bio:"Athletic all-rounder offering economical spin and crisp lower-order batting."},
+      {id:17,name:"Mousam Banarjee",category:"Batter",bat:"Right-hand Bat",bowl:"N/A",matches:40,runs:1120,high:"91",avg:33.9,sr:130.2,wickets:0,best:"-",bio:"Consistent run-scorer known for his crisp cover drives and patience."},
+      {id:18,name:"Sourish Mukherjee",category:"Wicket-Keeper",bat:"Right-hand Bat",bowl:"N/A",matches:35,runs:980,high:"74*",avg:30.6,sr:126.4,wickets:0,best:"-",bio:"Backup wicket-keeper and reliable anchor in the middle order."},
+      {id:19,name:"Tanmoy Tiwari",category:"Bowler",bat:"Right-hand Bat",bowl:"Right-arm Medium",matches:46,runs:240,high:"27",avg:11.4,sr:90.2,wickets:64,best:"4/29",bio:"Accurate seam bowler with exceptional control during death overs."},
+      {id:20,name:"Torjan Ojha",category:"All-Rounder",bat:"Right-hand Bat",bowl:"Right-arm Off Break",matches:31,runs:910,high:"68",avg:30.3,sr:125.7,wickets:27,best:"3/25",bio:"Versatile squad member contributing reliably with both bat and ball."},
+      {id:21,name:"Anupam Majumder",category:"Batter",bat:"Left-hand Bat",bowl:"N/A",matches:28,runs:950,high:"77",avg:35.1,sr:133.8,wickets:0,best:"-",bio:"Energetic opener known for taking on the new ball fearlessly."},
+      {id:22,name:"Pulakesh Sen",category:"Bowler",bat:"Right-hand Bat",bowl:"Right-arm Fast",matches:39,runs:185,high:"18",avg:9.7,sr:86.4,wickets:53,best:"4/31",bio:"Hard-hitting pace bowler who extracts sharp bounce on hard pitches."}
+    ];
+    let currentCategory = "all";
+    const grid = document.getElementById("playersGrid");
+    const search = document.getElementById("searchInput");
+    const modal = document.getElementById("playerModal");
+    const modalContent = document.getElementById("modalContent");
+    const avatar = name => `https://placehold.co/800x500/7f1d1d/ffffff?text=${encodeURIComponent(name)}`;
+    function renderPlayers() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = players.filter(p => (currentCategory === "all" || p.category === currentCategory) &&
+        (!query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query) ||
+          (p.captain && "captain".includes(query)) || (p.vc && ("vice captain".includes(query) || "vc".includes(query)))));
+      grid.replaceChildren();
+      document.getElementById("noResults").classList.toggle("hidden", filtered.length !== 0);
+      filtered.forEach(p => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white/85 text-left shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800/80 dark:bg-slate-900/75";
+        card.setAttribute("aria-label", `View ${p.name}'s profile`);
+        const roleBadge = p.captain ? '<span title="Captain" class="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-sky-500 text-xs font-extrabold text-white shadow">C</span>' : p.vc ? '<span title="Vice-Captain" class="absolute right-3 top-3 flex h-7 items-center justify-center rounded-full bg-amber-500 px-2 text-xs font-extrabold text-slate-950 shadow">VC</span>' : "";
+        card.innerHTML = `<div class="relative h-44 overflow-hidden bg-slate-200 dark:bg-slate-800"><img src="${avatar(p.name)}" alt="" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"><span class="absolute left-3 top-3 rounded-full bg-red-700 px-2.5 py-1 text-xs font-bold text-white shadow">${p.category}</span>${roleBadge}</div><div class="flex flex-grow flex-col p-4"><h3 class="text-lg font-extrabold text-slate-900 transition group-hover:text-red-600 dark:text-white dark:group-hover:text-red-400">${p.name}</h3><p class="mb-3 text-xs text-slate-500 dark:text-slate-400">${p.bat}</p><div class="mt-auto grid grid-cols-3 gap-2 border-t border-slate-200/70 pt-3 text-center dark:border-slate-800/70"><div><p class="text-[10px] font-bold uppercase text-slate-400">Matches</p><p class="text-sm font-extrabold">${p.matches}</p></div><div><p class="text-[10px] font-bold uppercase text-slate-400">Runs</p><p class="text-sm font-extrabold text-red-600 dark:text-red-400">${p.runs.toLocaleString()}</p></div><div><p class="text-[10px] font-bold uppercase text-slate-400">Wickets</p><p class="text-sm font-extrabold">${p.wickets}</p></div></div></div>`;
+        card.addEventListener("click", () => openPlayer(p));
+        grid.append(card);
+      });
+    }
+    function openPlayer(p) {
+      const role = `${p.category}${p.captain ? " • Captain (C)" : ""}${p.vc ? " • Vice-Captain (VC)" : ""}`;
+      modalContent.innerHTML = `<div class="relative h-56 overflow-hidden bg-slate-800 sm:h-64"><img src="${avatar(p.name)}" alt="" class="h-full w-full object-cover object-top opacity-90"><div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div><div class="absolute bottom-5 left-6 right-6 text-white"><span class="mb-2 inline-block rounded-full bg-red-700 px-3 py-1 text-xs font-bold">${role}</span><h2 id="modalName" class="text-2xl font-extrabold sm:text-3xl">${p.name}</h2><p class="mt-1 text-xs text-slate-200 sm:text-sm">${p.bat} • ${p.bowl}</p></div></div><div class="p-6"><p class="mb-6 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">${p.bio}</p><div class="grid grid-cols-2 gap-3 sm:grid-cols-3">${[["Matches",p.matches],["Total Runs",p.runs.toLocaleString()],["Highest Score",p.high],["Average",p.avg],["Strike Rate",p.sr],["Wickets (Best)",`${p.wickets} (${p.best})`]].map(([label,value])=>`<div class="rounded-2xl bg-slate-100 p-3 text-center dark:bg-slate-800"><p class="text-xs font-bold text-slate-500 dark:text-slate-400">${label}</p><p class="mt-1 text-lg font-black text-slate-900 dark:text-white">${value}</p></div>`).join("")}</div></div>`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("closeModal").focus();
+    }
+    document.querySelectorAll(".filter-btn").forEach(button => button.addEventListener("click", () => {
+      currentCategory = button.dataset.category;
+      document.querySelectorAll(".filter-btn").forEach(item => item.classList.toggle("filter-active", item === button));
+      renderPlayers();
+    }));
+    search.addEventListener("input", renderPlayers);
+    function closePlayerModal() { modal.classList.add("hidden"); modal.classList.remove("flex"); }
+    document.getElementById("closeModal").addEventListener("click", closePlayerModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closePlayerModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") { closePlayerModal(); document.getElementById("dropdownMenu").classList.add("hidden"); } });
+    const themeIcon = document.getElementById("themeIcon");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      themeIcon.textContent = dark ? "☀️" : "🌙";
+    });
+    const menuButton = document.getElementById("menuBtn");
+    const menu = document.getElementById("dropdownMenu");
+    menuButton.addEventListener("click", event => { event.stopPropagation(); const isOpen = menu.classList.toggle("hidden") === false; menuButton.setAttribute("aria-expanded", String(isOpen)); });
+    document.addEventListener("click", () => { menu.classList.add("hidden"); menuButton.setAttribute("aria-expanded", "false"); });
+    menu.addEventListener("click", () => { menu.classList.add("hidden"); menuButton.setAttribute("aria-expanded", "false"); });
+    window.showSection = section => {
+      ["welcomeSection","squadSection","location"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(section === "squad" ? "squadSection" : section === "location" ? "location" : "welcomeSection").classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+      menu.classList.add("hidden");
+      menuButton.setAttribute("aria-expanded", "false");
+    };
+    renderPlayers();
+  </script>
+</body>
+</html>
